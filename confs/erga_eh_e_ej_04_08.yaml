@@ -311,6 +311,18 @@ sensor:
     state_class: measurement
     accuracy_decimals: 0
     entity_category: diagnostic
+  # "2nd Domestic hot water temperature" in the E_EJ definition (commented
+  # out there), live on the tested unit. The EHVX tank has two sensors:
+  # R5T at the top of the coil and R8T higher up, near the hot water outlet
+  # (installer reference guide piping diagram; errors HC-00 / HC-01).
+  # The value behaves like R8T: during a DHW heat-up it rises with R5T,
+  # during a draw-off R5T drops ~1.3 K while this value barely changes.
+  - <<: *temp
+    name: DHW tank temp. 2 (R8T)
+    register: 0x64
+    offset: 12
+    convid: 105
+    datasize: 2
 
 binary_sensor:
   - <<: *binary
